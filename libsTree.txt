@@ -1,3 +1,6 @@
+libs/lightfelt/spec/base.js
 libs/lightfelt/spec/ip.js
 libs/lightfelt/sys/stdio.js
+webjs/browserMeta.mod.js
 webjs/clientDial.js
+webjs/libLoader.js
