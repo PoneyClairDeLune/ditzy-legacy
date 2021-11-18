@@ -1,0 +1,28 @@
+{
+	"listen": 8081,
+	"allowedIPs": ["127.0.0.0/8"],
+	"remotes": [{
+		"local": "/websocket/test-me",
+		"server": "https://www.microsoft.com/",
+		"host": "meek-server.fakedomain.org",
+		"path": "/meeked-remote/test-me",
+		"method": "POST",
+		"field": {
+			"controller": "header",
+			"name": "Authorization",
+			"generators": [{
+				"name": "meek",
+				"length": 16,
+				"map": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-"
+			}],
+			"prepend": "Bearer "
+		},
+		"demuxer": {
+			"mode": "headers",
+			"type": "unused",
+			"name": "unused",
+			"id": "X-Meek-ID",
+			"command": "X-Meek-Status"
+		}
+	}]
+}

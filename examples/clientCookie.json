@@ -1,0 +1,37 @@
+{
+	"listen": 8081,
+	"allowedIPs": ["127.0.0.0/8"],
+	"remotes": [{
+		"local": "/websocket/test-me",
+		"server": "https://www.microsoft.com/",
+		"host": "meek-server.fakedomain.org",
+		"path": "/meeked-remote/test-me",
+		"method": "POST",
+		"field": {
+			"controller": "cookie",
+			"name": "meek-id",
+			"command": "meek-status",
+			"generators": [{
+				"name": "meek",
+				"length": 20,
+				"map": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-~,!"
+			},{
+				"name": "jwt",
+				"length": 12,
+				"map": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ~-."
+			},{
+				"name": "session",
+				"length": 16,
+				"map": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-~.,!"
+			}],
+			"prepend": "auth=jwt.${jwt}; session=${session}; "
+		},
+		"demuxer": {
+			"mode": "header_encode",
+			"type": "cookie",
+			"name": "Set-Cookie",
+			"id": "meek-id",
+			"command": "meek-status"
+		}
+	}]
+}

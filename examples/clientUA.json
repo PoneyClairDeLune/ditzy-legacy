@@ -1,0 +1,29 @@
+{
+	"listen": 8081,
+	"allowedIPs": ["127.0.0.0/8"],
+	"remotes": [{
+		"local": "/websocket/test-me",
+		"server": "https://www.microsoft.com/",
+		"host": "meek-server.fakedomain.org",
+		"path": "/meeked-remote/test-me",
+		"method": "PUT",
+		"field": {
+			"controller": "ua",
+			"name": "MeekClient",
+			"command": "MeekStatus",
+			"generators": [{
+				"name": "meek",
+				"length": 16,
+				"map": "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-"
+			}],
+			"prepend": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.212 Safari/537.36 "
+		},
+		"demuxer": {
+			"mode": "header_encode",
+			"type": "etag",
+			"name": "ETag",
+			"id": "W",
+			"command": "C"
+		}
+	}]
+}
