@@ -2,7 +2,11 @@
 
 🚰 Transform WebSocket connections to meek polling requests, getting around most restrictions.
 
-## Usage
+## Use cases
+* Your web application needs a bidirectional data channel, but due to restrictions (e.g. reverse proxies or CDNs not supporting bidirectional connections), a WebSocket connection is not usable.
+* Data channels must be left opened even when the network changes.
+
+## Components
 ### Repeater
 A simple WebSocket repeater to debug WebSocket connections.
 
