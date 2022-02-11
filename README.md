@@ -43,9 +43,9 @@ Embeds connection IDs and commands
 A string controlling states of WebSocket connections. All commands are in fact integers encoded with Numeric Base 64. Commands with an even index are often for clients, and odd often for servers.
 
 * `0.idenStr.randStr.hashStr`: Establishing a connection with no message data.
-* `1.idenStr.randStr.hashStr`: Establishing a connection with no message data (success).
+* `1.maxSegSize.maxSize.idenStr.randStr.hashStr`: Establishing a connection with no message data (success).
 * `2.size.idenStr.randStr.hashStr`: Establishing a connection with full message data.
-* `3.size.idenStr.randStr.hashStr`: Establishing a connection with full message data (success).
+* `3.maxSegSize.maxSize.size.idenStr.randStr.hashStr`: Establishing a connection with full message data (success).
 * `4.offset.segSize.size.idenStr.randStr.hashStr`: Establishing a connection with segmented message data.
 * `5.idenStr.randStr.hashStr`: Data not finished sending.
 * `6` (server): Connection does not exist.
@@ -63,3 +63,6 @@ A string controlling states of WebSocket connections. All commands are in fact i
 * `X.clientTime.recvTime.sendTime`: Long polling reply message (or long polling upgrade success).
 * `Y.maxDelay.timeStamp.randStr.hashStr`: Upgrade current connection to use long polling.
 * `Z.randStr.hashStr` (client): Downgrade current connection to stop long polling.
+* `b.maxSegSize`: Connection establishment denied due to exceeding of maximum segment size.
+* `d.maxSize`: Connection establishment denied due to exceeding of maximum message size.
+* `f.randStr.hashStr`: Client request denied (and the server should count the request as keep-alive).
