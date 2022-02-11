@@ -1,5 +1,5 @@
 "use strict";
 
-let softwareName = "PonyHorn";
-let softwareVersion = "0.0.3";
+let softwareName = "Ditzy";
+let softwareVersion = "0.1.0";
 export {softwareVersion, softwareName};

@@ -40,6 +40,21 @@ Embeds connection IDs and commands
 ### Connection IDs
 
 ### Commands
-A string controlling states of WebSocket connections.
+A string controlling states of WebSocket connections. All commands are in fact integers encoded with Numeric Base 64. Commands with an even index are often for clients, and odd often for servers.
 
-#### Close connections
+* `0.idenStr.randStr.hashStr`: Establishing a connection with no message data.
+* `1.idenStr.randStr.hashStr`: Establishing a connection with no message data (success).
+* `2.size.idenStr.randStr.hashStr`: Establishing a connection with full message data.
+* `3.size.idenStr.randStr.hashStr`: Establishing a connection with full message data (success).
+* `4.offset.segSize.size.idenStr.randStr.hashStr`: Establishing a connection with segmented message data.
+* `5.idenStr.randStr.hashStr`: Data not finished sending.
+* `6` (server): Connection does not exist.
+* `7.idenStr.randStr.hashStr`: Data is sending.
+* `8.randStr.hashStr`: Terminate the connection.
+* `9.randStr.hashStr`: Connection is already terminated.
+* `A.size.randStr.hashStr`: Sending a full message.
+* `B.size.randStr.hashStr`: Receiving a full message.
+* `C.offset.segSize.size.randStr.hashStr`: Sending a segment of message.
+* `D.offset.segSize.size.randStr.hashStr`: Receiving a segment of message.
+* `E.randStr.hashStr`: Keep-alive, or see if the server has more data to send.
+* `F.randStr.hashStr`: Keep-alive, and no more data is available.
