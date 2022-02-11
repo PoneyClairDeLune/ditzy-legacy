@@ -57,4 +57,9 @@ A string controlling states of WebSocket connections. All commands are in fact i
 * `C.offset.segSize.size.randStr.hashStr`: Sending a segment of message.
 * `D.offset.segSize.size.randStr.hashStr`: Receiving a segment of message.
 * `E.randStr.hashStr`: Keep-alive, or see if the server has more data to send.
-* `F.randStr.hashStr`: Keep-alive, and no more data is available.
+* `F.randStr.hashStr`: Keep-alive, and no more data is available (or long polling downgrade success).
+* `G-V`: Same as before, but used for long polling.
+* `W.maxDelay.timeStamp`: Check if the server supports long polling.
+* `X.clientTime.recvTime.sendTime`: Long polling reply message (or long polling upgrade success).
+* `Y.maxDelay.timeStamp.randStr.hashStr`: Upgrade current connection to use long polling.
+* `Z.randStr.hashStr` (client): Downgrade current connection to stop long polling.
